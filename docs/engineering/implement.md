@@ -22,7 +22,7 @@ The agent can reach for this on its own when the request is a concrete change to
 
 ## Feedback first
 
-The leading word is **seam**. The skill finds the seam where behaviour can be proved cheaply, drives [tdd](https://github.com/darknesskiller/skills/tree/main/skills/engineering/tdd) there, and closes with [code-review](https://github.com/darknesskiller/skills/tree/main/skills/engineering/code-review).
+The leading word is **seam**. The skill finds the seam where behaviour can be proved cheaply, then drives [tdd](https://github.com/darknesskiller/skills/tree/main/skills/engineering/tdd) there.
 
 ## It's working if
 

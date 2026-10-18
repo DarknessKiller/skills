@@ -9,13 +9,12 @@
     {
       "name": "atlas-skills",
       "source": "./",
-      "description": "Atlas agent skills for implementation, TDD, code review, Git, Go, Bitbucket.",
+      "description": "Atlas agent skills for implementation, TDD, Git, Go, Bitbucket.",
       "category": "engineering",
       "keywords": [
         "engineering",
         "skills",
-        "tdd",
-        "code-review"
+        "tdd"
       ]
     }
   ]

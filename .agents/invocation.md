@@ -9,8 +9,8 @@ Every skill carries `agents/openai.yaml` beside `SKILL.md` for Codex/OpenAI UI m
 
 ```yaml
 interface:
-  display_name: "Code Review"
-  short_description: "Review a diff on standards and spec"
+  display_name: "Implement"
+  short_description: "Build scoped work with tests and review"
 ```
 
 For user-invoked skills, add:

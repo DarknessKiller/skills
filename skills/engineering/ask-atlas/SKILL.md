@@ -18,7 +18,6 @@ argument-hint: "What are you trying to do?"
 | Wants a test-first check for new behavior | `/tdd` |
 | Repeated progress across rounds | `/goal-loop` |
 | Acts as the main invoker and hands a plan to subagents | `/atlas-mode` |
-| Diff review | `/code-review` |
 | Creates or updates a PR title or description | `/pr-writing` |
 | Bitbucket PR | `/bitbucket-helper` |
 | Explicitly requests parallel or multi-agent work | `/parallel-agents` |

@@ -37,4 +37,4 @@ Read lanes should return file:line evidence and short answers. Write lanes need 
 
 ## Where it fits
 
-Run this alongside [implement](https://github.com/darknesskiller/skills/tree/main/skills/engineering/implement) when the discovery or edits split cleanly. It complements [code-review](https://github.com/darknesskiller/skills/tree/main/skills/engineering/code-review), which already splits Standards and Spec review axes.
+Run this alongside [implement](https://github.com/darknesskiller/skills/tree/main/skills/engineering/implement) when the discovery or edits split cleanly.

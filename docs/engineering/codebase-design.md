@@ -33,4 +33,4 @@ The leading phrase is **deep module**. Handlers translate, services decide, repo
 
 ## Where it fits
 
-This is a model-invoked discipline under [implement](https://github.com/darknesskiller/skills/tree/main/skills/engineering/implement), [tdd](https://github.com/darknesskiller/skills/tree/main/skills/engineering/tdd), and [code-review](https://github.com/darknesskiller/skills/tree/main/skills/engineering/code-review). The full map lives in [ask-atlas](https://github.com/darknesskiller/skills/tree/main/skills/engineering/ask-atlas).
+This is a model-invoked discipline under [implement](https://github.com/darknesskiller/skills/tree/main/skills/engineering/implement) and [tdd](https://github.com/darknesskiller/skills/tree/main/skills/engineering/tdd). The full map lives in [ask-atlas](https://github.com/darknesskiller/skills/tree/main/skills/engineering/ask-atlas).

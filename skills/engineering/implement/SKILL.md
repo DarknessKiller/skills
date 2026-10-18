@@ -14,7 +14,7 @@ argument-hint: "What should be implemented?"
 
 3. **Build with feedback.** Use `/tdd` where possible. One vertical slice at a time. Narrowest useful check after each.
 
-4. **Review.** Run formatter, lint, typecheck, tests. `/code-review` for non-trivial changes. Fix confirmed findings only.
+4. **Review.** Run formatter, lint, typecheck, tests. Fix confirmed findings only.
 
 5. **Close out.** Summarize changed files and checks. Commit only when asked. PR needed: `/bitbucket-helper`.
 

@@ -12,8 +12,7 @@
     "pi-package",
     "agent-skills",
     "engineering",
-    "tdd",
-    "code-review"
+    "tdd"
   ],
   "pi": {
     "skills": [
