@@ -14,8 +14,6 @@ argument-hint: "What are you trying to do?"
 | Changes accepted decision (`actually`, `instead`, `forget that`) | `/decision-drift-guard` |
 | Makes a rename-only or typo-only edit with no behavior change | `no skill needed` |
 | Asks what existing code does or asks a casual question | `no skill needed` |
-| Concrete feature, fix, or spec | `/implement` |
-| Wants a test-first check for new behavior | `/tdd` |
 | Repeated progress across rounds | `/goal-loop` |
 | Acts as the main invoker and hands a plan to subagents | `/atlas-mode` |
 | Creates or updates a PR title or description | `/pr-writing` |

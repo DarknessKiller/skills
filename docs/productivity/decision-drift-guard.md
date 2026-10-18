@@ -27,7 +27,7 @@ It stays out of the way for wording changes, harmless refinements, and implement
 Two gates stand between a detected change and action:
 
 1. **Confirm intent** — show old decision, new instruction, impact; get an unambiguous replace/branch/refine choice.
-2. **Review material changes** — hand architecture, data, security, cost, deadline, or irreversible changes to `/grilling` or `/tdd` and wait for its confirmation point.
+2. **Review material changes** — hand architecture, data, security, cost, deadline, or irreversible changes to `/grilling` and wait for its confirmation point.
 
 ## It's working if
 
@@ -35,4 +35,4 @@ The agent names the affected decision, pauses before acting on a material confli
 
 ## Where it fits
 
-This is a model-invoked, agent-neutral productivity discipline. It runs before implementation flows and hands material changes to [grilling](https://github.com/darknesskiller/skills/tree/main/skills/engineering/implement) flows or [tdd](https://github.com/darknesskiller/skills/tree/main/skills/engineering/tdd). The full map lives in [ask-atlas](https://github.com/darknesskiller/skills/tree/main/skills/engineering/ask-atlas).
+This is a model-invoked, agent-neutral productivity discipline. It runs before implementation flows and hands material changes to `grilling` flows. The full map lives in [ask-atlas](https://github.com/darknesskiller/skills/tree/main/skills/engineering/ask-atlas).

@@ -43,10 +43,8 @@ Daily code work.
 
 **Model-invoked**
 
-- **[implement](./skills/engineering/implement/SKILL.md)** — Build scoped work with tests and review.
 - **[bitbucket-helper](./skills/engineering/bitbucket-helper/SKILL.md)** — Read PRs, files, diffs, commits, and mutate Bitbucket Server/Data Center or Cloud PRs.
 - **[pr-writing](./skills/engineering/pr-writing/SKILL.md)** — Draft pull request titles and descriptions from local git history.
-- **[tdd](./skills/engineering/tdd/SKILL.md)** — Drive changes with a red-green-refactor loop.
 
 ### Productivity
 

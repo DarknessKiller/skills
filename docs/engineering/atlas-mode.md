@@ -67,4 +67,4 @@ Each subagent gets a bounded objective, scope, dependency, stop condition, evide
 
 ## Where it fits
 
-Use it before [implement](https://github.com/darknesskiller/skills/tree/main/skills/engineering/implement) when another agent should execute. Pair with [tdd](https://github.com/darknesskiller/skills/tree/main/skills/engineering/tdd) for behavior changes. Complements [parallel-agents](https://github.com/darknesskiller/skills/tree/main/skills/engineering/parallel-agents), the fan-out flow.
+Use it when another agent should execute. Complements [parallel-agents](https://github.com/darknesskiller/skills/tree/main/skills/engineering/parallel-agents), the fan-out flow.

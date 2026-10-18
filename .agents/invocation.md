@@ -9,8 +9,8 @@ Every skill carries `agents/openai.yaml` beside `SKILL.md` for Codex/OpenAI UI m
 
 ```yaml
 interface:
-  display_name: "Implement"
-  short_description: "Build scoped work with tests and review"
+  display_name: "PR Writing"
+  short_description: "Draft pull request titles and descriptions from git history"
 ```
 
 For user-invoked skills, add:
@@ -24,4 +24,4 @@ Keep the two harnesses in sync: a skill is user-invoked in both places or neithe
 
 ## Dependencies
 
-Dependencies are prose invocations (`Run the /tdd skill`), not deep links into another skill's private files. Shared reference docs live inside the skill that owns them.
+Dependencies are prose invocations (`Run the /pr-writing skill`), not deep links into another skill's private files. Shared reference docs live inside the skill that owns them.

@@ -1,7 +1,7 @@
 {
   "name": "atlas-skills",
   "version": "0.1.0",
-  "description": "Atlas agent skills for real engineering — implementation, TDD, Git, Go, Bitbucket.",
+  "description": "Atlas agent skills for real engineering — Git, Go, Bitbucket.",
   "author": {
     "name": "darknesskiller",
     "url": "https://github.com/darknesskiller"
@@ -12,7 +12,6 @@
   "keywords": [
     "agent-skills",
     "engineering",
-    "tdd",
     "pi-package"
   ],
   "skills": [
@@ -20,10 +19,8 @@
     "./skills/engineering/atlas-mode",
     "./skills/engineering/bitbucket-helper",
     "./skills/engineering/goal-loop",
-    "./skills/engineering/implement",
     "./skills/engineering/parallel-agents",
     "./skills/engineering/pr-writing",
-    "./skills/engineering/tdd",
     "./skills/productivity/decision-drift-guard"
   ]
 }

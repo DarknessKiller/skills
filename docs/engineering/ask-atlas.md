@@ -24,7 +24,7 @@ You invoke this by typing `/ask-atlas` — the agent won't reach for it on its o
 
 ## The map
 
-The leading word is **flow**. `ask-atlas` separates user-invoked orchestration from model-invoked discipline, then points you at the smallest flow that fits: grilling, implementation, TDD, review, PR, parallel agents, or personal memory.
+The leading word is **flow**. `ask-atlas` separates user-invoked orchestration from model-invoked discipline, then points you at the smallest flow that fits: grilling, PR writing, parallel agents, or personal memory.
 
 ## It's working if
 
@@ -32,8 +32,8 @@ The leading word is **flow**. `ask-atlas` separates user-invoked orchestration f
 - The output uses the skill's leading words consistently.
 - Specific skill routes take priority over generic routing; casual questions and trivial edits return `no skill needed`.
 - The next action is smaller and clearer than the original request.
-- Grilling stops once the contract is confirmed; confirmed implementation requests route directly to `/implement`.
+- Grilling stops once the contract is confirmed.
 
 ## Where it fits
 
-This is the router over the whole set. Use it before [implement](https://github.com/darknesskiller/skills/tree/main/skills/engineering/implement) when the next step is unclear. The full map lives in [ask-atlas](https://github.com/darknesskiller/skills/tree/main/skills/engineering/ask-atlas).
+This is the router over the whole set. Use it when the next step is unclear. The full map lives in [ask-atlas](https://github.com/darknesskiller/skills/tree/main/skills/engineering/ask-atlas).

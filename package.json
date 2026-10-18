@@ -11,8 +11,7 @@
   "keywords": [
     "pi-package",
     "agent-skills",
-    "engineering",
-    "tdd"
+    "engineering"
   ],
   "pi": {
     "skills": [
