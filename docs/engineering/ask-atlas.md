@@ -24,13 +24,13 @@ You invoke this by typing `/ask-atlas` — the agent won't reach for it on its o
 
 ## The map
 
-The leading word is **flow**. `ask-atlas` separates user-invoked orchestration from model-invoked discipline, then points you at the smallest flow that fits: grilling, implementation, TDD, review, PR, parallel agents, personal memory, or codebase design.
+The leading word is **flow**. `ask-atlas` separates user-invoked orchestration from model-invoked discipline, then points you at the smallest flow that fits: grilling, implementation, TDD, review, PR, parallel agents, or personal memory.
 
 ## It's working if
 
 - A matching request loads the routed `SKILL.md` immediately and follows it; the agent does not stop at naming it. Disabled model invocation does not block the load.
 - The output uses the skill's leading words consistently.
-- Specific skill routes take priority over generic routing; module-split questions use `codebase-design`, while casual questions and trivial edits return `no skill needed`.
+- Specific skill routes take priority over generic routing; casual questions and trivial edits return `no skill needed`.
 - The next action is smaller and clearer than the original request.
 - Grilling stops once the contract is confirmed; confirmed implementation requests route directly to `/implement`.
 

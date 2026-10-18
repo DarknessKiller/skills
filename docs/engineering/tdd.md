@@ -33,4 +33,4 @@ The leading phrase is **tight feedback loop**. The skill chooses the highest-lev
 
 ## Where it fits
 
-This is the build discipline inside [implement](https://github.com/darknesskiller/skills/tree/main/skills/engineering/implement). [codebase-design](https://github.com/darknesskiller/skills/tree/main/skills/engineering/codebase-design) helps choose seams. The full map lives in [ask-atlas](https://github.com/darknesskiller/skills/tree/main/skills/engineering/ask-atlas).
+This is the build discipline inside [implement](https://github.com/darknesskiller/skills/tree/main/skills/engineering/implement). The full map lives in [ask-atlas](https://github.com/darknesskiller/skills/tree/main/skills/engineering/ask-atlas).

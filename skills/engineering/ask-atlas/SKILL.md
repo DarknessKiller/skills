@@ -21,7 +21,6 @@ argument-hint: "What are you trying to do?"
 | Creates or updates a PR title or description | `/pr-writing` |
 | Bitbucket PR | `/bitbucket-helper` |
 | Explicitly requests parallel or multi-agent work | `/parallel-agents` |
-| Asks whether to split a service into separate modules or reshape boundaries | `/codebase-design` |
 | Vague goal or competing approaches | `/grilling` |
 | Personal memory | `/personal-knowledge` |
 
