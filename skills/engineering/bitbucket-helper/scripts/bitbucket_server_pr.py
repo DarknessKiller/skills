@@ -523,10 +523,11 @@ def summarize_changes(result: dict, pr_id: int, full: bool = False) -> dict[str,
             })
         elif "new" in item:
             # Cloud diffstat format
-            new = item.get("new", {})
-            old = item.get("old", {})
+            # Cloud sends null old for added files and null new for removed files.
+            new = item.get("new") or {}
+            old = item.get("old") or {}
             files.append({
-                "path": new.get("path", ""),
+                "path": new.get("path") or old.get("path", ""),
                 "type": item.get("status", ""),
                 "src": old.get("path", ""),
                 "added": item.get("lines_added", 0),
