@@ -58,6 +58,19 @@ Name which gate opened in the report.
 Catalog lacks a `gpt-6.1` id: use the `gpt-6` id with the same suffix.
 No such id, or the tool rejects the model: record a blocker.
 
+## Playbooks
+
+Match the task to a row. Read that playbook before step 3. Its steps refine the steps below.
+
+| Task | Playbook |
+| --- | --- |
+| Many units of one change | `playbooks/fan-out.md` |
+| One lane builds one unit | `playbooks/implement.md` |
+| Independent review or re-review | `playbooks/review.md` |
+| One defect to fix | `playbooks/bug-fix.md` |
+
+A lane that follows a playbook's lane steps gets its absolute path in the brief.
+
 ## Steps
 
 1. **Define the contract.** State goal, acceptance criteria, constraints, and non-goals.

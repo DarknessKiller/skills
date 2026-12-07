@@ -28,6 +28,10 @@ Every lane gets an explicit model and effort. Claude Code lanes use the 5.5 seri
 
 Every brief opens by pointing the subagent at the skill's `worker.md`, which carries the rules a subagent would otherwise never see: the brief's bar is the whole bar, stay in scope, stop before irreversible actions, and return a fixed report. Briefs follow `/writing-for-agents` and get a `/unslop` pass. Code lanes carry a Red, Green, Refactor, Repeat loop; other lanes end on a completion criterion.
 
+## Playbooks
+
+Four playbooks cover the jobs that recur in real sessions: fan-out across many units, a single implementation lane, independent review and re-review, and bug fixes. Each one is built from corrections that kept coming back, such as proving the pipeline on one unit before fanning out, splitting review findings into important and nit so the review loop converges, and mutation-checking a regression test.
+
 ## It's working if
 
 Before fan-out, Atlas names the blocking steps, the independent lanes, and the shared state it serialized. Each report lists the model and effort per lane and the checks Atlas reran itself.
