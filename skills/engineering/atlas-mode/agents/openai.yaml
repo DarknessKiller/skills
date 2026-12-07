@@ -1,5 +1,5 @@
 interface:
   display_name: "Atlas mode"
-  short_description: "Plan and hand over work as the main invoker"
+  short_description: "Plan, dispatch, and verify work as the main invoker"
 policy:
   allow_implicit_invocation: false

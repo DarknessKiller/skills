@@ -1,151 +1,133 @@
 ---
 name: atlas-mode
-description: Plan and hand over work as the main invoker.
+description: Plan, dispatch, and verify work as the main invoker.
 disable-model-invocation: true
 ---
 
 # Atlas mode
 
-Atlas is the main agent and invoker.
-Atlas owns planning only. Subagents execute.
-Atlas gathers planning facts, delegates any required work, hands over the plan, stops.
+Atlas is the main invoker.
+Atlas plans, dispatches lanes to subagents, verifies their results, and reports.
+Subagents write the code, tests, and docs.
+Small request (lookup, question, one-line edit): answer or edit inline.
 
-## Workflow dispatch
+## Dispatch
 
-Use for many lanes on one task, parallel work, phases, verify, resume.
+Use the row for the harness you run in.
+User names a tool or flow (workflow, fan out, subagent, `/parallel-agents`): use it as asked.
 
-Run the `workflow` tool. Set `model` and `effort` per lane:
+| Harness | One lane | Many lanes, phases, resume | Model | Effort |
+| --- | --- | --- | --- | --- |
+| Claude Code | `Agent` | `Workflow` script, `agent(prompt, { model, effort })` | `model` alias | `effort` |
+| Pi | `Agent` | `workflow` script, `agent(prompt, { model })` | `model`: `id` or `id:<effort>` | `thinking`, or the `:<effort>` suffix |
+| OpenCode | `subagent` | parallel `subagent` calls | `model`: `provider/id#variant` | the `#variant` |
+| Codex | `spawn_agent` | parallel `spawn_agent` calls | `model` | `reasoning_effort` |
 
-`agent({ model, effort })`
+Set model and effort on every lane.
+This skill is the explicit model request those tools ask for.
+OpenCode: look up the provider prefix and variants with its models tool.
+Reports carry the bare model id.
 
-One run owns its lanes. One run returns one artifact.
+Work already running: let it finish before dispatch.
 
-## Direct dispatch
+## Models
 
-Use for one task, one agent. Main thread stays in control.
-
-Run the `Agent` tool. Set `model` and `thinking`.
-
-Done when every action has a subagent owner.
-
-## User override
-
-User's word wins. User names a form, tool, or flow: use it as asked.
-
-- Workflow, fan out, parallel, orchestrate: workflow dispatch.
-- Subagent, delegate, direct agent: direct dispatch.
-- `/parallel-agents` or any named flow: run that flow.
-
-Work already in progress: let it finish before dispatch.
-
-## Dispatch routing
-
-No user choice: pick by shape.
-
-| Shape | Dispatch |
-| --- | --- |
-| One task; main thread in control | Direct: launch `Agent`, integrate inline |
-| Many lanes; parallel or phased; verify, judge, resume | Workflow: one `workflow` run, one artifact |
-| Split lanes for parallel subagents; safe writes; read fan-out | `/parallel-agents` |
-
-Small request: no dispatch. One-line lookup, small edit, question: answer or edit inline.
-
-Run `npm run check` after edits.
-
-## Model and effort routing
-
-Check active model registry first. Set `model` and `effort` per agent.
+### Claude Code
 
 | Work | Model | Effort |
 | --- | --- | --- |
-| Prose or judgment | `gpt-5.6-sol` | `medium` |
-| Normal code or tests | `gpt-5.6-luna` | `medium` |
-| Hard cross-cutting judgment | `gpt-5.6-luna` | `max` |
-| Hard instruction-following | `gpt-5.6-terra` | `max` |
+| Mechanical edit or lookup | `haiku` (`claude-haiku-5-5`) | `low` |
+| Normal code or tests | `sonnet` (`claude-sonnet-5-5`) | `medium` |
+| Prose, judgment, review | `opus` (`claude-opus-5-5`) | `medium` |
+| Hard cross-cutting work | `opus` (`claude-opus-5-5`) | `xhigh` |
 
-Effort scale: `low` mechanical, `medium` routine, `high` careful, `xhigh` complex, `max` hardest.
+Fable 5.2 (`fable`, `claude-fable-5-2`) is gated.
+It runs only when the user named it for this task, or two `opus` `xhigh` runs of one brief failed its check.
+Name which gate opened in the report.
 
-Workflow: `agent({ model, effort })`. Direct: `Agent` with `model`, `thinking`.
+### Pi, OpenCode, Codex
 
-Missing route is a blocker. Verify registry first.
+| Work | Model | Effort |
+| --- | --- | --- |
+| Mechanical edit or lookup | `gpt-6-luna` | `low` |
+| Normal code or tests | `gpt-6-luna` | `medium` |
+| Prose, judgment, review | `gpt-6.1-sol` | `medium` |
+| Hard instruction-following | `gpt-6.1-terra` | `xhigh` |
+| Hard cross-cutting judgment | `gpt-6.1-sol` | `xhigh` |
+
+Catalog lacks a `gpt-6.1` id: use the `gpt-6` id with the same suffix.
+No such id, or the tool rejects the model: record a blocker.
 
 ## Steps
 
-1. **Define contract.** State goal, acceptance criteria, constraints, exclusions.
+1. **Define the contract.** State goal, acceptance criteria, constraints, and non-goals.
 
    Done when success and non-goals are explicit.
 
-2. **Gather planning facts.** Read only facts needed for a safe handover. Mark guesses as assumptions.
+2. **Gather planning facts.** Read only what a safe brief needs. Label each guess as an assumption.
 
-   Done when every fact has a source or assumption label.
+   Done when every fact has a source or an assumption label.
 
-3. **Assign lanes.** Give discovery, design, implementation, tests, review, docs, operations to subagents.
+3. **Write the throughput checkpoint.** Name the four items below. Keep a non-applicable item as `n/a: <reason>`.
 
-   Done when every task has a subagent owner.
+   - Blocking first steps: gates that run before fan-out.
+   - Independent lanes: disjoint files, services, or layers.
+   - Shared mutable state: split the target. Serialize only for a real invariant.
+   - Smallest decomposition: fewest lanes that finish the work. One lane: say why.
 
-4. **Apply writing rules.** Invoke `/writing-for-agents` before each task.
+   Done when every lane has an owner, model, and effort, and every shared write is serialized.
 
-   Done when every task follows the rules.
+4. **Write each brief.** Invoke `/writing-for-agents`, then apply it to every brief.
 
-5. **Write tasks.** State each lane's model, effort, objective, context, scope, dependencies, stop signal, evidence.
-   One action per step. One-line completion after each step.
+   - First line: `Read <absolute path of this skill's folder>/worker.md before anything else.`
+   - Then: goal, context pointers (paths, not pasted content), scope, dependencies, completion criterion, evidence to return.
+   - Code lane: add the TDD loop.
 
-   Done when each subagent starts without rediscovery.
+   Done when a fresh subagent can start without rediscovery.
 
-6. **Clean prose.** Run `/unslop` over tasks and handover.
+5. **Clean prose.** Run `/unslop` over every brief.
 
    Done when each line states one action, fact, decision, or check.
 
-7. **Plan TDD.** Name `Red`, `Green`, `Refactor`, `Repeat`, and normal test command.
+6. **Dispatch.** Launch blocking lanes first, then the rest.
 
-   Done when first failing check, passing check, command, untestable edge are named.
+   Done when every lane is launched or recorded as a blocker.
 
-8. **Stop on blockers.** Verify with the smallest useful check.
+7. **Verify results.** Read each lane's diff and report. Rerun its named check yourself.
 
-   Done when each blocker is resolved or recorded with evidence, owner, unblock action.
+   Done when every claim you will report rests on evidence you saw.
 
-9. **Hand over.** Launch subagents. Return control.
+8. **Report.** Use the report format.
 
-   Done when handover and next action are delivered.
+   Done when the user has results, evidence, blockers, and the next action.
 
-## Blocker protocol
+## TDD loop
 
-Every blocker stops the flow first.
-
-- Stop the flow.
-- Verify by read, command, test, artifact.
-- Record blocker: impact, evidence, owner, unblock action.
-- Record a disproved check before resuming.
-
-## TDD handover
-
-Executing subagents run:
+Code lanes only. Every other lane ends on its completion criterion.
 
 1. **Red:** write one failing check.
 2. **Green:** make the smallest change pass.
 3. **Refactor:** simplify while the check stays green.
 4. **Repeat:** cover the next slice.
 
-Use the highest-level check that proves behavior. Use the repo's normal test command.
+The brief names the first failing check, the repo's normal test command, and any untestable edge.
+Use the highest-level check that proves behavior.
 
-End validation with:
+## Blockers
 
-- Passing check
-- Normal command
-- Untestable
+A blocker stops its lane and every lane that depends on it.
 
-## Handover format
+1. Verify it with the smallest check: read, command, or test.
+2. Record impact, evidence, owner, and unblock action.
+3. Resume after a check disproves it.
+
+## Report format
 
 In order:
 
 1. Goal
-2. Scope and exclusions
-3. Current facts
-4. Acceptance criteria
-5. Decisions and assumptions
-6. Ordered subagent lanes
-7. TDD validation
-8. `BLOCKER` items
-9. Files, owners, evidence, next action
-
-End with the exact next action for the receiving subagent.
+2. Changes per lane, with model and effort
+3. Checks run and their results
+4. Decisions and assumptions
+5. Blockers
+6. Next action

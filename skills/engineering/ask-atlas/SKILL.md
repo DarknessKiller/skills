@@ -15,7 +15,7 @@ argument-hint: "What are you trying to do?"
 | Makes a rename-only or typo-only edit with no behavior change | `no skill needed` |
 | Asks what existing code does or asks a casual question | `no skill needed` |
 | Repeated progress across rounds | `/goal-loop` |
-| Acts as the main invoker and hands a plan to subagents | `/atlas-mode` |
+| Acts as the main invoker: plans, dispatches subagents, verifies their work | `/atlas-mode` |
 | Creates or updates a PR title or description | `/pr-writing` |
 | Bitbucket PR | `/bitbucket-helper` |
 | Explicitly requests parallel or multi-agent work | `/parallel-agents` |

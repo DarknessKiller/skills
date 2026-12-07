@@ -12,58 +12,25 @@ npx skills update atlas-mode
 
 ## What it does
 
-`atlas-mode` makes Atlas the main invoker. Atlas plans, hands work to subagents, stops. Subagents own discovery, design, implementation, tests, review, docs, operations.
+`atlas-mode` makes Atlas the main invoker. Atlas plans the work, dispatches lanes to subagents, checks their diffs and reruns their checks, then reports. Subagents write the code, tests, and docs.
 
 ## When to reach for it
 
-Use `/atlas-mode <request>` when you want a plan handed to another agent instead of direct execution.
+Use `/atlas-mode <request>` when the work should be split across subagents and you want one agent accountable for the plan and the result. Small requests (a lookup, a question, a one-line edit) still get answered inline.
 
-## User override
+## Harnesses and models
 
-Your word wins. Name a form, tool, or flow: Atlas uses it as asked.
+Atlas picks its dispatch tool from the harness it runs in: `Agent` or `Workflow` in Claude Code, `Agent` or `workflow` in Pi, `subagent` in OpenCode, `spawn_agent` in Codex.
 
-- Workflow, fan out, parallel run, orchestrate: workflow dispatch.
-- Subagent, delegate, direct agent: direct dispatch.
-- `/atlas-mode`, `/parallel-agents`, or any named flow: that flow runs.
+Every lane gets an explicit model and effort. Claude Code lanes use the 5.5 series: Haiku for mechanical work, Sonnet for normal code, Opus for prose, judgment, review, and hard work. Fable 5.2 runs only when you name it or two Opus `xhigh` runs of the same brief failed. Pi, OpenCode, and Codex lanes use `gpt-6.1` ids first and fall back to the matching `gpt-6` id.
 
-## Dispatch routing
+## Briefs
 
-No explicit choice: Atlas picks by task shape.
-
-- **Direct dispatch**: one subagent owns one task; main thread stays in control. Launch each `Agent`, integrate inline.
-- **Workflow dispatch**: many subagents on one task; phases, fan-out, verify, resume matter. One `workflow` run, one artifact.
-- **`/parallel-agents`**: user-invoked flow for parallel subagents on split lanes.
-
-Small request: no dispatch. One-line lookup, small edit, question: answer or edit inline.
-
-## Task writing
-
-Atlas runs `/writing-for-agents` on every subagent task. Runs `/unslop` over task prose. One action per step. One-line completion after each step.
-
-## Model and effort routing
-
-Atlas assigns a model and effort per subagent.
-
-| Work | Model | Effort |
-| --- | --- | --- |
-| Prose or judgment | `gpt-5.6-sol` | `medium` |
-| Normal code or tests | `gpt-5.6-luna` | `medium` |
-| Hard cross-cutting judgment | `gpt-5.6-luna` | `max` |
-| Hard instruction-following | `gpt-5.6-terra` | `max` |
-
-Missing route stops dispatch until the registry is verified.
-
-## Blocker behavior
-
-Every blocker stops the flow. Verify with the smallest useful check. Record blockers with evidence, impact, owner, unblock action.
-
-## TDD validation
-
-Code work hands over with a `Red`, `Green`, `Refactor`, `Repeat` loop. Handover names first failing check, normal command, passing check, untestable edge.
+Every brief opens by pointing the subagent at the skill's `worker.md`, which carries the rules a subagent would otherwise never see: the brief's bar is the whole bar, stay in scope, stop before irreversible actions, and return a fixed report. Briefs follow `/writing-for-agents` and get a `/unslop` pass. Code lanes carry a Red, Green, Refactor, Repeat loop; other lanes end on a completion criterion.
 
 ## It's working if
 
-Each subagent gets a bounded objective, scope, dependency, stop condition, evidence format. Subagents own execution.
+Before fan-out, Atlas names the blocking steps, the independent lanes, and the shared state it serialized. Each report lists the model and effort per lane and the checks Atlas reran itself.
 
 ## Where it fits
 
